@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.example.testapplication">
+
+    <application
+        android:allowBackup="true"
+        android:icon="@drawable/recipe_logo"
+        android:label="Recipe Book"
+        android:roundIcon="@drawable/recipe_logo"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.RecipeBook">
+
+        <activity
+            android:name=".activities.LoginActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity android:name=".activities.RegisterActivity" />
+        <activity android:name=".activities.HomeActivity" />
+        <activity android:name=".activities.AddRecipeActivity" />
+        <activity android:name=".activities.RecipeDetailsActivity" />
+        <activity android:name=".activities.ProfileActivity" />
+        <activity android:name=".MainActivity" />
+
+    </application>
+
+</manifest>
