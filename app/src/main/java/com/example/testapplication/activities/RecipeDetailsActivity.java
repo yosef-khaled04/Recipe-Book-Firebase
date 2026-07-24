@@ -47,10 +47,10 @@ public class RecipeDetailsActivity extends AppCompatActivity {
         });
 
         binding.btnWatchVideo.setOnClickListener(v -> {
-            // التحقق من وجود رابط فيديو قبل محاولة الفتح
+            // راح نتحقق من وجود رابط فيديو قبل محاولة الفتح
             if (recipe.getVideoUrl() != null && !recipe.getVideoUrl().isEmpty()) {
                 try {
-                    // فتح رابط اليوتيوب في المتصفح أو تطبيق اليوتيوب
+                    // فتح رابط اليوتيوب في المتصفح أو حتى تطبيق اليوتيوب ,الموجود
                     Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(recipe.getVideoUrl()));
                     startActivity(intent);
                 } catch (Exception e) {
@@ -71,7 +71,7 @@ public class RecipeDetailsActivity extends AppCompatActivity {
             Glide.with(this).load(recipe.getImageUrl()).into(binding.ivRecipe);
         }
 
-        // التحقق من ملكية الوصفة: إظهار أزرار التعديل والحذف فقط لصاحب الوصفة
+        // التحقق من ملكية الوصفةعشان نضهر (أزرار التعديل والحذف بس لصاحب الوصفة)
         String currentUserId = FirebaseAuth.getInstance().getUid();
         if (currentUserId != null && currentUserId.equals(recipe.getCreatorId())) {
             binding.btnEdit.setVisibility(View.VISIBLE);
@@ -99,7 +99,7 @@ public class RecipeDetailsActivity extends AppCompatActivity {
                             .delete()
                             .addOnSuccessListener(aVoid -> {
                                 Toast.makeText(this, "Recipe deleted successfully", Toast.LENGTH_SHORT).show();
-                                // إغلاق الشاشة والعودة فقط بعد نجاح الحذف
+                                // إغلاق الشاشة والعودة بعد نجاح عملية الحذف
                                 finish();
                             })
                             .addOnFailureListener(e -> {

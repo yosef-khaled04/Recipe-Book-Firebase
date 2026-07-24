@@ -27,8 +27,8 @@ public class HomeActivity extends AppCompatActivity implements RecipeAdapter.OnR
     private List<Recipe> allRecipes = new ArrayList<>(); // القائمة الكاملة لكل الوصفات
     private List<Recipe> filteredList = new ArrayList<>(); // القائمة التي تظهر بعد الفلترة
     private FirebaseFirestore firestore;
-    private String currentCategory = "All"; // التصنيف المختار حالياً
-    private String currentSearchQuery = ""; // نص البحث الحالي
+    private String currentCategory = "All"; // التصنيف المختار حاليا الديفلتً
+    private String currentSearchQuery = ""; // نص البحث الحالي الديفلت
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

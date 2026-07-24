@@ -49,7 +49,7 @@ public class AddRecipeActivity extends AppCompatActivity {
         binding = ActivityAddRecipeBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
-        // تهيئة قاعدة بيانات Firestore
+
         firestore = FirebaseFirestore.getInstance();
 
         setupCategorySpinner();
