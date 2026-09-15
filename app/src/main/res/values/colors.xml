@@ -8,4 +8,8 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
     <color name="green">#545D7C3D</color>
+    <color name="primary">#FF6B35</color>
+    <color name="accent">#F7B733</color>
+    <color name="background">#FFF8F0</color>
+    <color name="text_primary">#3D2B1F</color>
 </resources>

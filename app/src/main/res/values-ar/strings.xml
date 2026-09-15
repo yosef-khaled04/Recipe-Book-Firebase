@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="password">كلمة المرور</string>
+    <string name="recipe_book">كتاب الوصفات</string>
+    <string name="email">الايميل</string>
+    <string name="remember_me">تذكرني</string>
+    <string name="login">تسجيل الدخول</string>
+    <string name="don_t_have_an_account_register">أليس لديك حساب؟</string>
+    <string name="register">سجّل</string>
+</resources>

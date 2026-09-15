@@ -14,7 +14,7 @@
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
-            android:background="?attr/colorPrimary"
+            android:background="#6100EC"
             app:title="Recipe Book"
             app:titleTextColor="@android:color/white">
 
@@ -38,7 +38,7 @@
             android:background="@android:color/white"
             android:drawableStart="@android:drawable/ic_menu_search"
             android:drawablePadding="8dp"
-            android:hint="Search recipes..."
+            android:hint="@string/search_recipes"
             android:paddingStart="12dp"
             android:paddingEnd="12dp" />
 
