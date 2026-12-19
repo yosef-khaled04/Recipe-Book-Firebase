@@ -163,8 +163,10 @@ public class AddRecipeActivity extends AppCompatActivity {
             }
         }
 
+        // من هون بيبلّش الرفع والحفظ: نعطّل الزر ونظهر الـ Progress
+        setLoading(true);
+
         if (selectedImageUri != null) {
-            Toast.makeText(this, "Uploading image...", Toast.LENGTH_SHORT).show();
             SupabaseManager.uploadImage(this, selectedImageUri, new SupabaseManager.UploadCallback() {
                 @Override
                 public void onSuccess(String imageUrl) {
@@ -176,6 +178,7 @@ public class AddRecipeActivity extends AppCompatActivity {
                     // الرفع فشل: ما بنحفظ الوصفة، وبنخلي المستخدم يعيد المحاولة
                     Log.e("AddRecipe", "Image upload failed: " + error);
                     if (isFinishing() || isDestroyed()) return;
+                    setLoading(false);
                     new AlertDialog.Builder(AddRecipeActivity.this)
                             .setTitle("Upload failed")
                             .setMessage("The image could not be uploaded, so the recipe was not saved. Check your internet and try again.")
@@ -192,7 +195,11 @@ public class AddRecipeActivity extends AppCompatActivity {
     private void processRecipeData(String title, String category, String videoUrl, List<String> ingredientsList, List<String> stepsList, String imageUrl) {
         if (editRecipe == null) {
             FirebaseUser currentUser = FirebaseAuth.getInstance().getCurrentUser();
-            if (currentUser == null) return;
+            if (currentUser == null) {
+                setLoading(false);
+                Toast.makeText(this, "Please log in again", Toast.LENGTH_SHORT).show();
+                return;
+            }
 
             String uid = currentUser.getUid();
             firestore.collection("users").document(uid).get().addOnSuccessListener(documentSnapshot -> {
@@ -205,6 +212,9 @@ public class AddRecipeActivity extends AppCompatActivity {
                 String newRecipeId = UUID.randomUUID().toString();
                 Recipe newRecipe = new Recipe(newRecipeId, title, ingredientsList, stepsList, category, videoUrl, imageUrl, uid, creatorName, creatorImage, System.currentTimeMillis());
                 uploadRecipe(newRecipeId, newRecipe);
+            }).addOnFailureListener(e -> {
+                setLoading(false);
+                Toast.makeText(AddRecipeActivity.this, "Error: " + e.getMessage(), Toast.LENGTH_SHORT).show();
             });
         } else {
             editRecipe.setTitle(title);
@@ -226,7 +236,16 @@ public class AddRecipeActivity extends AppCompatActivity {
                     finish();
                 })
                 .addOnFailureListener(e -> {
+                    setLoading(false);
                     Toast.makeText(AddRecipeActivity.this, "Error: " + e.getMessage(), Toast.LENGTH_SHORT).show();
                 });
+    }
+
+    // بتعطّل الأزرار وبتظهر الـ Progress وقت الرفع والحفظ، وبترجّعهم لما يخلص أو يفشل
+    private void setLoading(boolean loading) {
+        binding.btnSave.setEnabled(!loading);
+        binding.btnPickImage.setEnabled(!loading);
+        binding.btnSave.setText(loading ? "Saving..." : "Save Recipe");
+        binding.progressSave.setVisibility(loading ? View.VISIBLE : View.GONE);
     }
 }
