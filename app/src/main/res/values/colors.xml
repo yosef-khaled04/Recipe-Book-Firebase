@@ -1,10 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="purple_200">#FFBB86FC</color>
-    <color name="purple_500">#FF6200EE</color>
-    <color name="purple_700">#FF3700B3</color>
-    <color name="teal_200">#FF03DAC5</color>
-    <color name="teal_700">#FF018786</color>
+    <!-- ألوان الهوية (مستخدمة بشاشة الـ Login) -->
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
     <color name="green">#545D7C3D</color>
@@ -12,4 +8,42 @@
     <color name="accent">#F7B733</color>
     <color name="background">#FFF8F0</color>
     <color name="text_primary">#3D2B1F</color>
+
+    <!-- ألوان Material 3 مبنية على ألوان الهوية -->
+    <!-- البرتقالي الأساسي: أغمق شوي من #FF6B35 عشان النص الأبيض عليه يكون واضح -->
+    <color name="md_primary">#C2410C</color>
+    <color name="md_on_primary">#FFFFFF</color>
+    <color name="md_primary_container">#FFDBCC</color>
+    <color name="md_on_primary_container">#3A0B00</color>
+
+    <!-- الأصفر -->
+    <color name="md_secondary">#7C5800</color>
+    <color name="md_on_secondary">#FFFFFF</color>
+    <color name="md_secondary_container">#F7B733</color>
+    <color name="md_on_secondary_container">#3D2B1F</color>
+
+    <color name="md_tertiary">#5D7C3D</color>
+    <color name="md_on_tertiary">#FFFFFF</color>
+    <color name="md_tertiary_container">#DCEFC2</color>
+    <color name="md_on_tertiary_container">#1B2A0B</color>
+
+    <color name="md_error">#BA1A1A</color>
+    <color name="md_on_error">#FFFFFF</color>
+    <color name="md_error_container">#FFDAD6</color>
+    <color name="md_on_error_container">#410002</color>
+
+    <!-- الخلفيات (كريمي) والنصوص (بني غامق) -->
+    <color name="md_background">#FFF8F0</color>
+    <color name="md_on_background">#3D2B1F</color>
+    <color name="md_surface">#FFF8F0</color>
+    <color name="md_on_surface">#3D2B1F</color>
+    <color name="md_surface_variant">#F5DED4</color>
+    <color name="md_on_surface_variant">#53433E</color>
+    <color name="md_outline">#85736D</color>
+    <color name="md_outline_variant">#D8C2BA</color>
+    <color name="md_surface_container_lowest">#FFFFFF</color>
+    <color name="md_surface_container_low">#FFF2E9</color>
+    <color name="md_surface_container">#FCEBE1</color>
+    <color name="md_surface_container_high">#F6E5DB</color>
+    <color name="md_surface_container_highest">#F0DFD5</color>
 </resources>
