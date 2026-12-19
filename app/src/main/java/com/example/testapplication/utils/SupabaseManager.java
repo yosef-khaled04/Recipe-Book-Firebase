@@ -72,7 +72,6 @@ public class SupabaseManager {
                         .addHeader("Authorization", "Bearer " + API_KEY)
                         .addHeader("apikey", API_KEY)
                         .addHeader("Content-Type", "image/jpeg")
-                        .addHeader("x-upsert", "true") // للسماح بالتحديث إذا لزم الأمر
                         .build();
 
                 Response response = client.newCall(request).execute();
