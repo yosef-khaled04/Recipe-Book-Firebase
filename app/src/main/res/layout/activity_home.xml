@@ -25,7 +25,7 @@
                 android:layout_gravity="end"
                 android:layout_marginEnd="16dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
-                android:src="@android:drawable/ic_menu_myplaces"
+                android:src="@drawable/ic_account_circle"
                 app:tint="@android:color/white" />
 
         </com.google.android.material.appbar.MaterialToolbar>
@@ -36,7 +36,8 @@
             android:layout_height="48dp"
             android:layout_margin="8dp"
             android:background="@android:color/white"
-            android:drawableStart="@android:drawable/ic_menu_search"
+            android:drawableStart="@drawable/ic_search"
+            android:drawableTint="?attr/colorOnSurfaceVariant"
             android:drawablePadding="8dp"
             android:hint="@string/search_recipes"
             android:paddingStart="12dp"
@@ -62,7 +63,7 @@
         android:layout_height="wrap_content"
         android:layout_gravity="bottom|end"
         android:layout_margin="16dp"
-        android:src="@android:drawable/ic_input_add"
+        android:src="@drawable/ic_add"
         app:backgroundTint="?attr/colorPrimary"
         app:tint="?attr/colorOnPrimary" />
 
