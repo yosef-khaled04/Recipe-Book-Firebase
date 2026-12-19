@@ -16,6 +16,8 @@ import java.util.concurrent.TimeUnit;
 
 import androidx.exifinterface.media.ExifInterface;
 
+import com.example.testapplication.BuildConfig;
+
 import okhttp3.MediaType;
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
@@ -24,9 +26,9 @@ import okhttp3.Response;
 
 public class SupabaseManager {
 
-    // بيانات مشروع Supabase
-    private static final String PROJECT_URL = "https://npxzvbayiflhvypvxara.supabase.co";
-    private static final String API_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5weHp2YmF5aWZsaHZ5cHZ4YXJhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQ3MDUzNDYsImV4cCI6MjEwMDI4MTM0Nn0.3s8ORoPjMLHlXkBJhzHtNKMHO0vO-0RG3iyrrQgoB7Y";
+    // بيانات مشروع Supabase: بتيجي من local.properties (على جهازك) أو من GitHub Secrets (على CI)
+    private static final String PROJECT_URL = BuildConfig.SUPABASE_URL;
+    private static final String API_KEY = BuildConfig.SUPABASE_ANON_KEY;
     private static final String BUCKET_NAME = "images";
 
     // أقصى طول لضلع الصورة بالبكسل، وجودة ضغط JPEG
@@ -46,6 +48,12 @@ public class SupabaseManager {
     }
 
     public static void uploadImage(Context context, Uri fileUri, UploadCallback callback) {
+        // إذا المفاتيح مش موجودة (مثلاً نسيت تحطها بـ local.properties) بنطلع خطأ واضح
+        if (PROJECT_URL.isEmpty() || API_KEY.isEmpty()) {
+            callback.onFailure("Supabase URL or key is missing. Add them to local.properties.");
+            return;
+        }
+
         new Thread(() -> {
             try {
                 // ضغط وتصغير الصورة قبل الرفع (بدل رفع الصورة الأصلية بحجمها الكامل)
