@@ -4,6 +4,16 @@ plugins {
     id 'com.google.gms.google-services'
 }
 
+// قراءة مفاتيح Supabase: من local.properties على جهازك،
+// وإذا مش موجودة (مثل GitHub Actions) من متغيرات البيئة
+def localProps = new Properties()
+def localPropsFile = rootProject.file('local.properties')
+if (localPropsFile.exists()) {
+    localPropsFile.withInputStream { localProps.load(it) }
+}
+def supabaseUrl = localProps.getProperty('SUPABASE_URL') ?: System.getenv('SUPABASE_URL') ?: ''
+def supabaseAnonKey = localProps.getProperty('SUPABASE_ANON_KEY') ?: System.getenv('SUPABASE_ANON_KEY') ?: ''
+
 android {
     namespace 'com.example.testapplication'
     compileSdk 37
@@ -16,6 +26,10 @@ android {
         versionName "1.0"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+
+        // بتصير متاحة بالكود: BuildConfig.SUPABASE_URL و BuildConfig.SUPABASE_ANON_KEY
+        buildConfigField "String", "SUPABASE_URL", "\"${supabaseUrl}\""
+        buildConfigField "String", "SUPABASE_ANON_KEY", "\"${supabaseAnonKey}\""
     }
 
     buildTypes {
@@ -31,6 +45,7 @@ android {
     buildFeatures {
         compose true
         viewBinding true
+        buildConfig true
     }
 }
 
