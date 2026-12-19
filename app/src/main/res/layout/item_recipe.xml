@@ -25,7 +25,7 @@
                 android:layout_width="32dp"
                 android:layout_height="32dp"
                 android:scaleType="centerCrop"
-                android:src="@android:drawable/ic_menu_myplaces" />
+                android:src="@drawable/ic_account_circle" />
 
             <TextView
                 android:id="@+id/tvCreatorName"
@@ -42,8 +42,8 @@
             android:id="@+id/ivRecipe"
             android:layout_width="match_parent"
             android:layout_height="150dp"
-            android:scaleType="centerCrop"
-            android:src="@android:drawable/ic_menu_gallery" />
+            android:background="?attr/colorSurfaceVariant"
+            android:scaleType="centerCrop" />
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -80,7 +80,9 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:background="?attr/selectableItemBackgroundBorderless"
-                android:src="@android:drawable/ic_menu_edit"
+                android:padding="8dp"
+                android:src="@drawable/ic_edit"
+                app:tint="?attr/colorOnSurfaceVariant"
                 android:visibility="gone" />
 
             <ImageButton
@@ -88,7 +90,9 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:background="?attr/selectableItemBackgroundBorderless"
-                android:src="@android:drawable/ic_menu_delete"
+                android:padding="8dp"
+                android:src="@drawable/ic_delete"
+                app:tint="?attr/colorOnSurfaceVariant"
                 android:visibility="gone" />
 
         </LinearLayout>

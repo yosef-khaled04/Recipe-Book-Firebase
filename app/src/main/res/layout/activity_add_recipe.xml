@@ -11,7 +11,8 @@
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
         android:background="?attr/colorPrimary"
-        app:navigationIcon="@android:drawable/ic_menu_revert"
+        app:navigationIcon="@drawable/ic_arrow_back"
+        app:navigationIconTint="@android:color/white"
         app:title="Add Recipe"
         app:titleTextColor="@android:color/white" />
 
@@ -29,17 +30,18 @@
                 android:id="@+id/ivRecipe"
                 android:layout_width="match_parent"
                 android:layout_height="200dp"
-                android:background="@android:color/darker_gray"
-                android:scaleType="centerCrop"
-                android:src="@android:drawable/ic_menu_gallery" />
+                android:background="?attr/colorSurfaceVariant"
+                android:scaleType="centerCrop" />
 
             <Button
                 android:id="@+id/btnPickImage"
-                style="@style/Widget.MaterialComponents.Button.TextButton"
+                style="@style/Widget.Material3.Button.TonalButton"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
-                android:text="Change Image" />
+                android:layout_marginTop="8dp"
+                android:text="Change Image"
+                app:icon="@drawable/ic_photo_camera" />
 
             <com.google.android.material.textfield.TextInputLayout
                 android:layout_width="match_parent"
