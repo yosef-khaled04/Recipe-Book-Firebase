@@ -2,10 +2,12 @@ package com.example.testapplication.activities;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
+import com.example.testapplication.R;
 import com.example.testapplication.adapters.RecipeAdapter;
 import com.example.testapplication.databinding.ActivityHomeBinding;
 import com.example.testapplication.models.Recipe;
@@ -29,6 +31,7 @@ public class HomeActivity extends AppCompatActivity implements RecipeAdapter.OnR
     private FirebaseFirestore firestore;
     private String currentCategory = "All"; // التصنيف المختار حاليا الديفلتً
     private String currentSearchQuery = ""; // نص البحث الحالي الديفلت
+    private boolean isDataLoaded = false; // بتصير true بعد أول ما توصل البيانات من Firestore
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -95,9 +98,10 @@ public class HomeActivity extends AppCompatActivity implements RecipeAdapter.OnR
             }
 
             if (value != null) {
+                isDataLoaded = true;
                 allRecipes.clear();
                 Set<String> categories = new HashSet<>();
-                
+
                 // تحويل البيانات القادمة إلى كائنات Recipe
                 for (QueryDocumentSnapshot doc : value) {
                     Recipe recipe = doc.toObject(Recipe.class);
@@ -118,7 +122,7 @@ public class HomeActivity extends AppCompatActivity implements RecipeAdapter.OnR
     private void updateTabs(Set<String> categories) {
         // حفظ اسم التاب المختار حالياً قبل مسح التابات
         String selected = currentCategory;
-        
+
         binding.tabLayout.removeAllTabs();
         // التاب الأول دائماً "All"
         binding.tabLayout.addTab(binding.tabLayout.newTab().setText("All"));
@@ -138,7 +142,7 @@ public class HomeActivity extends AppCompatActivity implements RecipeAdapter.OnR
                 break;
             }
         }
-        
+
         // إذا اختفى التصنيف المختار (مثلاً بعد حذف آخر وصفة فيه)، نعود لتحديد "All"
         if (!found && binding.tabLayout.getTabCount() > 0) {
             binding.tabLayout.getTabAt(0).select();
@@ -148,18 +152,18 @@ public class HomeActivity extends AppCompatActivity implements RecipeAdapter.OnR
 
     private void filterRecipes(String category, String query) {
         filteredList.clear();
-        
+
         // تحويل نص البحث إلى حروف صغيرة للمقارنة غير الحساسة لحالة الأحرف
         String lowerCaseQuery = query.toLowerCase();
 
         for (Recipe recipe : allRecipes) {
             // التحقق من مطابقة التصنيف
             boolean matchesCategory = category.equals("All") || category.equals(recipe.getCategory());
-            
+
             // التحقق من مطابقة نص البحث لعنوان الوصفة
-            boolean matchesSearch = query.isEmpty() || 
-                                    (recipe.getTitle() != null && recipe.getTitle().toLowerCase().contains(lowerCaseQuery));
-            
+            boolean matchesSearch = query.isEmpty() ||
+                    (recipe.getTitle() != null && recipe.getTitle().toLowerCase().contains(lowerCaseQuery));
+
             // إضافة الوصفة فقط إذا حققت الشرطين معاً
             if (matchesCategory && matchesSearch) {
                 filteredList.add(recipe);
@@ -168,6 +172,20 @@ public class HomeActivity extends AppCompatActivity implements RecipeAdapter.OnR
 
         // إبلاغ المحول (Adapter) بأن البيانات تغيرت لتحديث الواجهة
         adapter.notifyDataSetChanged();
+        updateEmptyState();
+    }
+
+    private void updateEmptyState() {
+        // ما بنعرض الرسالة قبل ما توصل البيانات أول مرة، عشان ما تطلع لثانية وتختفي
+        boolean showEmpty = isDataLoaded && filteredList.isEmpty();
+        binding.layoutEmpty.setVisibility(showEmpty ? View.VISIBLE : View.GONE);
+        binding.rvRecipes.setVisibility(showEmpty ? View.GONE : View.VISIBLE);
+
+        if (showEmpty) {
+            // إذا في بحث أو تصنيف مختار: "جرّب كلمة ثانية"، غير هيك: "ضيف أول وصفة"
+            boolean isFiltering = !currentSearchQuery.isEmpty() || !currentCategory.equals("All");
+            binding.tvEmptyMessage.setText(isFiltering ? R.string.empty_message_search : R.string.empty_message_none);
+        }
     }
 
     private void setupRecyclerView() {
