@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
 import android.provider.MediaStore;
+import android.util.Log;
 import android.view.View;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
@@ -11,6 +12,7 @@ import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.bumptech.glide.Glide;
@@ -113,7 +115,7 @@ public class AddRecipeActivity extends AppCompatActivity {
         if (editRecipe.getImageUrl() != null && !editRecipe.getImageUrl().isEmpty()) {
             Glide.with(this).load(editRecipe.getImageUrl()).into(binding.ivRecipe);
         }
-        
+
         if (editRecipe.getIngredients() != null) {
             binding.etIngredients.setText(String.join(", ", editRecipe.getIngredients()));
         }
@@ -171,8 +173,15 @@ public class AddRecipeActivity extends AppCompatActivity {
 
                 @Override
                 public void onFailure(String error) {
-                    Toast.makeText(AddRecipeActivity.this, "Image upload failed: " + error, Toast.LENGTH_SHORT).show();
-                    processRecipeData(title, category, videoUrl, ingredientsList, stepsList, editRecipe != null ? editRecipe.getImageUrl() : "");
+                    // الرفع فشل: ما بنحفظ الوصفة، وبنخلي المستخدم يعيد المحاولة
+                    Log.e("AddRecipe", "Image upload failed: " + error);
+                    if (isFinishing() || isDestroyed()) return;
+                    new AlertDialog.Builder(AddRecipeActivity.this)
+                            .setTitle("Upload failed")
+                            .setMessage("The image could not be uploaded, so the recipe was not saved. Check your internet and try again.")
+                            .setPositiveButton("Retry", (dialog, which) -> saveRecipe())
+                            .setNegativeButton("Cancel", null)
+                            .show();
                 }
             });
         } else {
@@ -189,7 +198,7 @@ public class AddRecipeActivity extends AppCompatActivity {
             firestore.collection("users").document(uid).get().addOnSuccessListener(documentSnapshot -> {
                 String creatorName = documentSnapshot.getString("name");
                 String creatorImage = documentSnapshot.getString("imageUrl"); // جلب صورة البروفايل للناشر
-                
+
                 if (creatorName == null) creatorName = "Anonymous";
                 if (creatorImage == null) creatorImage = "";
 
