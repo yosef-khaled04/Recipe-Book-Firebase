@@ -7,6 +7,7 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
+import com.example.testapplication.R;
 import com.bumptech.glide.load.engine.DiskCacheStrategy;
 import com.bumptech.glide.load.resource.drawable.DrawableTransitionOptions;
 import com.example.testapplication.databinding.ItemRecipeBinding;
@@ -67,29 +68,28 @@ public class RecipeAdapter extends RecyclerView.Adapter<RecipeAdapter.RecipeView
                 Glide.with(itemView.getContext())
                         .load(recipe.getCreatorImage())
                         .circleCrop()
-                        .placeholder(android.R.drawable.ic_menu_myplaces)
-                        .error(android.R.drawable.ic_menu_myplaces)
+                        .placeholder(R.drawable.ic_account_circle)
+                        .error(R.drawable.ic_account_circle)
                         .diskCacheStrategy(DiskCacheStrategy.ALL)
                         .into(binding.ivCreator);
             } else {
                 // نلغي أي تحميل قديم عشان ما تطلع صورة وصفة ثانية بالغلط
                 Glide.with(itemView.getContext()).clear(binding.ivCreator);
-                binding.ivCreator.setImageResource(android.R.drawable.ic_menu_myplaces);
+                binding.ivCreator.setImageResource(R.drawable.ic_account_circle);
             }
 
             // تحميل صورة الوصفة باستخدام Glide
             if (recipe.getImageUrl() != null && !recipe.getImageUrl().isEmpty()) {
                 Glide.with(itemView.getContext())
                         .load(recipe.getImageUrl())
-                        .placeholder(android.R.drawable.ic_menu_gallery)
-                        .error(android.R.drawable.ic_menu_gallery)
                         .diskCacheStrategy(DiskCacheStrategy.ALL)
                         .transition(DrawableTransitionOptions.withCrossFade())
                         .into(binding.ivRecipe);
             } else {
                 // نلغي أي تحميل قديم عشان ما تطلع صورة وصفة ثانية بالغلط
                 Glide.with(itemView.getContext()).clear(binding.ivRecipe);
-                binding.ivRecipe.setImageResource(android.R.drawable.ic_menu_gallery);
+                // بدون صورة: بيبين لون الخلفية الهادي من الـ Theme
+                binding.ivRecipe.setImageDrawable(null);
             }
 
             if (showActions) {
