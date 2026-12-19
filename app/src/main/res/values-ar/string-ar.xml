@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="password">كلمة المرور</string>
+    <string name="recipe_book">كتاب الوصفات</string>
+    <string name="email">الايميل</string>
+    <string name="remember_me">تذكرني</string>
+    <string name="login">تسجيل الدخول</string>
+    <string name="don_t_have_an_account_register">أليس لديك حساب؟</string>
+    <string name="register">سجّل</string>
+    <string name="empty_title">لا توجد وصفات</string>
+    <string name="empty_message_search">جرّب كلمة أو تصنيفاً آخر.</string>
+    <string name="empty_message_none">اضغط + لإضافة أول وصفة.</string>
+    <string name="add_recipe" >أضافة وصفة  </string>
+    <string name="profile">الملف الشخصي </string>
+</resources>

@@ -8,4 +8,9 @@
     <string name="login">Login</string>
     <string name="don_t_have_an_account_register">Don\'t have an account?</string>
     <string name="register">Register</string>
+    <string name="empty_title">No recipes found</string>
+    <string name="empty_message_search">Try another word or category.</string>
+    <string name="empty_message_none">Tap + to add the first recipe.</string>
+    <string name="add_recipe" >Add recipe</string>
+    <string name="profile">Profile</string>
 </resources>
