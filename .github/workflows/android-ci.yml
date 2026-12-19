@@ -10,6 +10,12 @@ on:
 permissions:
   contents: write
 
+# Supabase config for the build (read by app/build.gradle).
+# If the secrets are missing, the build still works, but image upload will not.
+env:
+  SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+  SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+
 jobs:
   # 1) Code quality
   lint:
