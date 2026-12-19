@@ -9,6 +9,8 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.bumptech.glide.Glide;
+import com.bumptech.glide.load.engine.DiskCacheStrategy;
+import com.bumptech.glide.load.resource.drawable.DrawableTransitionOptions;
 import com.example.testapplication.databinding.ActivityRecipeDetailsBinding;
 import com.example.testapplication.models.Recipe;
 import com.google.firebase.auth.FirebaseAuth;
@@ -68,7 +70,13 @@ public class RecipeDetailsActivity extends AppCompatActivity {
 
         // تحميل صورة الوصفة في شاشة التفاصيل باستخدام Glide
         if (recipe.getImageUrl() != null && !recipe.getImageUrl().isEmpty()) {
-            Glide.with(this).load(recipe.getImageUrl()).into(binding.ivRecipe);
+            Glide.with(this)
+                    .load(recipe.getImageUrl())
+                    .placeholder(android.R.drawable.ic_menu_gallery)
+                    .error(android.R.drawable.ic_menu_gallery)
+                    .diskCacheStrategy(DiskCacheStrategy.ALL)
+                    .transition(DrawableTransitionOptions.withCrossFade())
+                    .into(binding.ivRecipe);
         }
 
         // التحقق من ملكية الوصفةعشان نضهر (أزرار التعديل والحذف بس لصاحب الوصفة)
@@ -80,7 +88,7 @@ public class RecipeDetailsActivity extends AppCompatActivity {
             binding.btnEdit.setVisibility(View.GONE);
             binding.btnDelete.setVisibility(View.GONE);
         }
-        
+
         if (recipe.getIngredients() != null) {
             binding.tvIngredients.setText(String.join("\n", recipe.getIngredients()));
         }

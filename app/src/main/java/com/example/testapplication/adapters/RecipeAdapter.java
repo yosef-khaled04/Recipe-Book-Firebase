@@ -7,6 +7,8 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
+import com.bumptech.glide.load.engine.DiskCacheStrategy;
+import com.bumptech.glide.load.resource.drawable.DrawableTransitionOptions;
 import com.example.testapplication.databinding.ItemRecipeBinding;
 import com.example.testapplication.models.Recipe;
 import java.util.List;
@@ -58,7 +60,7 @@ public class RecipeAdapter extends RecyclerView.Adapter<RecipeAdapter.RecipeView
         public void bind(Recipe recipe) {
             binding.tvTitle.setText(recipe.getTitle());
             binding.tvCategory.setText(recipe.getCategory());
-            
+
             // عرض اسم وصورة صاحب الوصفة
             binding.tvCreatorName.setText(recipe.getCreatorName());
             if (recipe.getCreatorImage() != null && !recipe.getCreatorImage().isEmpty()) {
@@ -66,8 +68,12 @@ public class RecipeAdapter extends RecyclerView.Adapter<RecipeAdapter.RecipeView
                         .load(recipe.getCreatorImage())
                         .circleCrop()
                         .placeholder(android.R.drawable.ic_menu_myplaces)
+                        .error(android.R.drawable.ic_menu_myplaces)
+                        .diskCacheStrategy(DiskCacheStrategy.ALL)
                         .into(binding.ivCreator);
             } else {
+                // نلغي أي تحميل قديم عشان ما تطلع صورة وصفة ثانية بالغلط
+                Glide.with(itemView.getContext()).clear(binding.ivCreator);
                 binding.ivCreator.setImageResource(android.R.drawable.ic_menu_myplaces);
             }
 
@@ -76,8 +82,13 @@ public class RecipeAdapter extends RecyclerView.Adapter<RecipeAdapter.RecipeView
                 Glide.with(itemView.getContext())
                         .load(recipe.getImageUrl())
                         .placeholder(android.R.drawable.ic_menu_gallery)
+                        .error(android.R.drawable.ic_menu_gallery)
+                        .diskCacheStrategy(DiskCacheStrategy.ALL)
+                        .transition(DrawableTransitionOptions.withCrossFade())
                         .into(binding.ivRecipe);
             } else {
+                // نلغي أي تحميل قديم عشان ما تطلع صورة وصفة ثانية بالغلط
+                Glide.with(itemView.getContext()).clear(binding.ivRecipe);
                 binding.ivRecipe.setImageResource(android.R.drawable.ic_menu_gallery);
             }
 
