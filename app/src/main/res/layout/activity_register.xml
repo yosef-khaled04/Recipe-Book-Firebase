@@ -34,14 +34,14 @@
                     android:layout_width="120dp"
                     android:layout_height="120dp"
                     android:scaleType="centerCrop"
-                    android:src="@android:drawable/ic_menu_gallery" />
+                    android:src="@drawable/ic_account_circle" />
 
                 <com.google.android.material.floatingactionbutton.FloatingActionButton
                     android:id="@+id/fabPickImage"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="bottom|end"
-                    android:src="@android:drawable/ic_menu_camera"
+                    android:src="@drawable/ic_photo_camera"
                     app:fabSize="mini" />
             </FrameLayout>
 

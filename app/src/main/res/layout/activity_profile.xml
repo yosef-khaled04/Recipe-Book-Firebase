@@ -11,7 +11,8 @@
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
         android:background="?attr/colorPrimary"
-        app:navigationIcon="@android:drawable/ic_menu_revert"
+        app:navigationIcon="@drawable/ic_arrow_back"
+        app:navigationIconTint="@android:color/white"
         app:title="My Profile"
         app:titleTextColor="@android:color/white">
 
@@ -22,7 +23,7 @@
             android:layout_gravity="end"
             android:layout_marginEnd="16dp"
             android:background="?attr/selectableItemBackgroundBorderless"
-            android:src="@android:drawable/ic_lock_power_off"
+            android:src="@drawable/ic_logout"
             app:tint="@android:color/white" />
 
     </com.google.android.material.appbar.MaterialToolbar>
@@ -39,7 +40,7 @@
             android:layout_width="100dp"
             android:layout_height="100dp"
             android:scaleType="centerCrop"
-            android:src="@android:drawable/ic_menu_gallery" />
+            android:src="@drawable/ic_account_circle" />
 
         <TextView
             android:id="@+id/tvName"
